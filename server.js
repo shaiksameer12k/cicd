@@ -24,6 +24,10 @@ app.get("/", (req, res) => {
   res.send("CI/CD UAT POC is running. Try /health or /api/status");
 });
 
+app.get("/home",(req,res)=>{
+  res.send("Welcome to Home!")
+})
+
 app.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
