@@ -1,10 +1,9 @@
-name: Node.js CI
+name: Node.js CI/CD
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
@@ -29,5 +28,14 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # - name: Build application
+      # - name: Build application   # only needed for TypeScript
       #   run: npm run build
+
+  deploy:
+    needs: build            # only runs if tests passed
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render deploy
+        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"

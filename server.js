@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 4000;
 
 // Health check endpoint - CI/CD and load balancers ping this to confirm the app is alive
 app.get("/health", (req, res) => {
-  res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
+  res.status(200).json({ status: "fail", timestamp: new Date().toISOString() });
 });
 
 // A simple status endpoint that reports which environment / version is running.
