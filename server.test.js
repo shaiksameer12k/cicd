@@ -1,16 +1,11 @@
+const request = require("supertest");
+const app = require("./app");   // changed from ./server
 
-
-const request  = require("supertest");
-const app = require("./server.js");
-
-describe('GET /health', () => {
-  test('returns 200 and status ok', async () => {
-    const res = await request(app).get('/health');
-
-    console.log(res._body)
+describe("GET /health", () => {
+  test("returns 200 and status ok", async () => {
+    const res = await request(app).get("/health");
 
     expect(res.statusCode).toBe(200);
-    expect(res._body.status).toBe('ok');
+    expect(res.body.status).toBe("ok");
   });
 });
-
